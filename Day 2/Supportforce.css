@@ -1,0 +1,50 @@
+/*{
+	
+}*/
+p{
+	font-family: "Playwrite NZ Guides", cursive;
+	font-weight: 400;
+	font-style: normal;
+	margin: 0 0 0 80px;
+	color: #10982b;
+}
+button{
+	color : darkorange;
+	
+}
+button:hover{
+	cursor:pointer;
+}
+.para1{
+	font-size:xx-large;
+	color:chartreuse;
+}
+.titled{
+	margin :auto;
+	max-width: 500px;
+	padding :0 0 40px 0;
+}
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  margin: auto;
+  text-align: center;
+  font-family: arial;
+}
+
+.title {
+  color: grey;
+  font-size: 24px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0 15px;
+  height: 40px;
+  font-size: 20px;
+  line-height: 35px;
+  border-radius: 25px;
+  background-color: black;
+  margin:0 0 0px 80px;
+  
+}
