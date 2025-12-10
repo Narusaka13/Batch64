@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - Portfolio</title>
+    <link rel="stylesheet" href="Layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="https://eu4.paradoxwikis.com/images/3/37/Egypt.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#" id="home-link">Home</a></li>
+                    <li><a href="#" id="projects-link" class="active">My Project</a></li>
+                </ul>
+                <a href="#" id="contact-link" class="nav-contact-btn">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <!-- Project Page Wrapper -->
+        <div class="project-page-wrapper">
+            
+            <!-- Left Column: Add Project Form -->
+            <div class="project-form-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-plus-circle"></i> ADD MY PROJECT</h1>
+                </div>
+
+                <!-- Project Form -->
+                <form id="projectForm" class="project-form">
+                    <!-- Project Name -->
+                    <div class="form-field">
+                        <label for="project-name"><h3>Project Name</h3></label>
+                        <input type="text" id="project-name" name="project-name" placeholder="Enter project name" required>
+                    </div>
+                    
+                    <!-- Date Range -->
+                    <div class="date-range">
+                        <div class="form-field half">
+                            <label for="start-date">Start Date</label>
+                            <input type="date" id="start-date" name="start-date" required>
+                        </div>
+                        <div class="form-field half">
+                            <label for="end-date">End Date</label>
+                            <input type="date" id="end-date" name="end-date" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-field">
+                        <label for="description"><h3>Description</h3></label>
+                        <textarea id="description" name="description" rows="4" 
+                                  placeholder="Describe your project..." required></textarea>
+                    </div>
+                    
+                    <!-- Technologies -->
+                    <div class="form-field">
+                        <label for="technologies"><h3>Technologies</h3></label>
+                        <div class="tech-checkboxes">
+                            <div class="tech-row">
+                                <label class="tech-option">
+                                    <input type="checkbox" name="tech" value="nodejs">
+                                    <span>Node Js</span>
+                                </label>
+                                <label class="tech-option">
+                                    <input type="checkbox" name="tech" value="nextjs">
+                                    <span>Next Js</span>
+                                </label>
+                            </div>
+                            <div class="tech-row">
+                                <label class="tech-option">
+                                    <input type="checkbox" name="tech" value="reactjs">
+                                    <span>React Js</span>
+                                </label>
+                                <label class="tech-option">
+                                    <input type="checkbox" name="tech" value="typescript">
+                                    <span>TypeScript</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Image -->
+                    <div class="form-field">
+                        <label for="image-upload"><h3>Upload Image</h3></label>
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="image-upload" name="image-upload" accept="image/*" hidden>
+                            <label for="image-upload" class="upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Choose</span>
+                            </label>
+                            <span class="file-name" id="file-name">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="divider"></div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Divider -->
+            <div class="page-divider"></div>
+
+            <!-- Right Column: Projects List -->
+            <div class="projects-list-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-briefcase"></i> MY PROJECT</h1>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Projects will be dynamically added here by JavaScript -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2023 My Project Portfolio. All rights reserved.</p>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="Navscript.js"></script>
+    <script src="Projectscript.js"></script>
+</body>
+</html>
