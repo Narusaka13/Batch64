@@ -16,10 +16,10 @@
             </div>
             <div class="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="HomePage.html" class="active">Home</a></li>
-                    <li><a href="#projects">My Project</a></li>
+                    <li><a href="#" onclick="navigateTo('home')" id="home-link">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('projects')" id="projects-link">My Project</a></li>
                 </ul>
-                <a href="Contact_Page.html" class="nav-contact-btn">Contact Me</a>
+                <button class="nav-contact-btn" onclick="navigateTo('contact')" class="active">Contact Me</button>
             </div>
         </div>
     </nav>
@@ -88,5 +88,7 @@
     <div class="footer">
         <p>&copy; 2025 Portofolio Project. No rights reserved.</p>
     </div>
+    <script src="Navscript.js"></script>
+
 </body>
 </html>

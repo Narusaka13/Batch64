@@ -1,243 +1,222 @@
 // projects.js
-document.addEventListener('DOMContentLoaded', function() {
-    // DOM Elements
-    const projectForm = document.getElementById('projectForm');
+// ============================================
+// PART 1: FORM HANDLING DISPLAY
+// ============================================
+
+function handleFormSubmit() {
+    console.log("🟢 FORM SUBMIT FUNCTION STARTED!");
+    
+    // Get values from form
+    const name = document.getElementById('project-name').value;
+    const start = document.getElementById('start-date').value;
+    const end = document.getElementById('end-date').value;
+    const desc = document.getElementById('description').value;
+    
+    // Console for debugging
+    console.log("=== FORM DATA ===");
+    console.log("Name:", name);
+    console.log("Start:", start);
+    console.log("End:", end);
+    console.log("Desc:", desc);
+    console.log("=================");
+    
+    // Check if name is empty
+    if (name === "") {
+        alert("⚠️ Please enter a project name!");
+        return;
+    }
+    
+    // Display the new project
+    addUserProject(name, start, end, desc);
+    
+    // Show success message
+    alert("✅ Project added to the list!");
+    
+    // Clear form
+    document.getElementById('projectForm').reset();
+}
+
+// ============================================
+// PART 2: ADD INPUT PROJECT
+// ============================================
+
+function addUserProject(name, start, end, desc) {
+    console.log("➕ Adding user project:", name);
+    
+    // 1. Find where to put projects
     const projectsGrid = document.getElementById('projects-grid');
-    const imageUpload = document.getElementById('image-upload');
-    const fileName = document.getElementById('file-name');
-    const uploadArea = document.getElementById('upload-area');
     
-    // Sample dummy projects data
-    const dummyProjects = [
-        {
-            id: 1,
-            name: "Dumbways Mobile App",
-            duration: "Jul 2021 - Dec 2021",
-            description: "App that used for dumbways students, it was equipped with features such as schedules, assignment submissions, and progress tracking.",
-            technologies: ["React Js", "Node Js", "TypeScript"],
-            image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
-        },
-        {
-            id: 2,
-            name: "E-Commerce Platform",
-            duration: "Mar 2022 - Aug 2022",
-            description: "Full-featured e-commerce platform with user authentication, product management, shopping cart, and payment integration.",
-            technologies: ["Next Js", "Node Js", "TypeScript"],
-            image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
-        },
-        {
-            id: 3,
-            name: "Task Management System",
-            duration: "Jan 2023 - Present",
-            description: "Collaborative task management system with real-time updates, team collaboration, and progress tracking features.",
-            technologies: ["React Js", "Next Js", "Node Js"],
-            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
-        },
-        {
-            id: 4,
-            name: "Weather Dashboard",
-            duration: "Nov 2022 - Dec 2022",
-            description: "Real-time weather application with location-based forecasts, weather maps, and historical data visualization.",
-            technologies: ["React Js", "TypeScript"],
-            image: "https://images.unsplash.com/photo-1592210454359-9043f067919b?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
-        }
-    ];
-    
-    // Load projects from localStorage or use dummy data
-    let projects = JSON.parse(localStorage.getItem('projects')) || dummyProjects;
-    
-    // File upload handling
-    if (imageUpload) {
-        imageUpload.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                fileName.textContent = file.name;
-            }
-        });
-        
-        uploadArea.addEventListener('dragover', function(e) {
-            e.preventDefault();
-            uploadArea.style.backgroundColor = 'rgba(149, 213, 178, 0.2)';
-        });
-        
-        uploadArea.addEventListener('dragleave', function(e) {
-            uploadArea.style.backgroundColor = '';
-        });
-        
-        uploadArea.addEventListener('drop', function(e) {
-            e.preventDefault();
-            uploadArea.style.backgroundColor = '';
-            const file = e.dataTransfer.files[0];
-            if (file && file.type.startsWith('image/')) {
-                imageUpload.files = e.dataTransfer.files;
-                fileName.textContent = file.name;
-            }
-        });
+    // 2. Create date display text
+    let dateText = "No dates set";
+    if (start || end) {
+        dateText = `${start || "?"} to ${end || "?"}`;
     }
     
-    // Render projects
-    function renderProjects() {
-        projectsGrid.innerHTML = '';
-        
-        projects.forEach(project => {
-            const projectCard = createProjectCard(project);
-            projectsGrid.appendChild(projectCard);
-        });
-    }
+    // 3. Create description text
+    let descriptionText = desc || "No description provided.";
     
-    // Create project card element
-    function createProjectCard(project) {
-        const card = document.createElement('div');
-        card.className = 'project-card';
-        card.dataset.id = project.id;
-        
-        const techBadges = project.technologies.map(tech => 
-            `<span class="tech-badge">${tech}</span>`
-        ).join('');
-        
-        card.innerHTML = `
+    // 4. Create the project HTML 
+    const newProjectHTML = `
+        <div class="project-card">
             <div class="project-image">
-                <img src="${project.image}" alt="${project.name}" onerror="this.src='https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80'">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" 
+                     alt="${name}">
             </div>
             <div class="project-content">
-                <h3 class="project-title">${project.name}</h3>
+                <h3 class="project-title">${name}</h3>
                 <p class="project-duration">
-                    <i class="far fa-calendar-alt"></i> ${project.duration}
+                    <i class="far fa-calendar-alt"></i> ${dateText}
                 </p>
-                <p class="project-description">${project.description}</p>
+                <p class="project-description">${descriptionText}</p>
                 <div class="project-tech">
-                    ${techBadges}
+                    <span class="tech-badge">New</span>
+                    <span class="tech-badge">From Form</span>
                 </div>
                 <div class="project-actions">
-                    <button class="action-btn edit-btn" onclick="editProject(${project.id})">
+                    <button class="action-btn edit-btn" onclick="alert('Edit would work here')">
                         <i class="fas fa-edit"></i> Edit
                     </button>
-                    <button class="action-btn delete-btn" onclick="deleteProject(${project.id})">
+                    <button class="action-btn delete-btn" onclick="alert('Delete would work here')">
                         <i class="fas fa-trash"></i> Delete
                     </button>
                 </div>
             </div>
-        `;
-        
-        return card;
-    }
+        </div>
+    `;
     
-    // Form submission
-    if (projectForm) {
-        projectForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const projectName = document.getElementById('project-name').value;
-            const startDate = document.getElementById('start-date').value;
-            const endDate = document.getElementById('end-date').value;
-            const description = document.getElementById('description').value;
-            
-            // Get selected technologies
-            const techCheckboxes = document.querySelectorAll('input[name="tech"]:checked');
-            const technologies = Array.from(techCheckboxes).map(cb => {
-                switch(cb.value) {
-                    case 'nodejs': return 'Node Js';
-                    case 'nextjs': return 'Next Js';
-                    case 'reactjs': return 'React Js';
-                    case 'typescript': return 'TypeScript';
-                    default: return cb.value;
-                }
-            });
-            
-            // Get image
-            let imageUrl = 'https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80';
-            
-            if (imageUpload.files[0]) {
-                const file = imageUpload.files[0];
-                imageUrl = URL.createObjectURL(file);
-            }
-            
-            // Format dates
-            const formatDate = (dateString) => {
-                const date = new Date(dateString);
-                return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-            };
-            
-            const duration = `${formatDate(startDate)} - ${formatDate(endDate)}`;
-            
-            // Create new project
-            const newProject = {
-                id: Date.now(), // Simple ID generation
-                name: projectName,
-                duration: duration,
-                description: description,
-                technologies: technologies,
-                image: imageUrl
-            };
-            
-            // Add to projects array
-            projects.unshift(newProject);
-            
-            // Save to localStorage
-            localStorage.setItem('projects', JSON.stringify(projects));
-            
-            // Render projects
-            renderProjects();
-            
-            // Reset form
-            projectForm.reset();
-            fileName.textContent = 'No file chosen';
-            
-            // Show success message
-            alert('Project added successfully!');
-        });
-    }
+    // 5. Add it to the TOP 
+    projectsGrid.innerHTML = newProjectHTML + projectsGrid.innerHTML;
     
-    // Global functions for button actions
-    window.editProject = function(id) {
-        const project = projects.find(p => p.id === id);
-        if (project) {
-            // Populate form with project data
-            document.getElementById('project-name').value = project.name;
-            document.getElementById('description').value = project.description;
-            
-            // Set technologies
-            document.querySelectorAll('input[name="tech"]').forEach(cb => {
-                const techValue = project.technologies.map(t => t.toLowerCase().replace(' ', ''));
-                cb.checked = techValue.includes(cb.value);
-            });
-            
-            // Scroll to form
-            document.querySelector('.project-form-section').scrollIntoView({ behavior: 'smooth' });
-            
-            // Show edit mode message
-            alert(`Editing: ${project.name}`);
-        }
-    };
+    console.log("✅ User project added successfully!");
+    console.log("ℹ️ Project will disappear on page refresh.");
+}
+
+// ============================================
+// PART 3: DUMMY PROJECTS FILL
+// ============================================
+
+function createProject1() {
+    console.log("➕ Creating Project 1...");
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML += `
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" 
+                     alt="Dumbways Mobile App">
+            </div>
+            <div class="project-content">
+                <h3 class="project-title">Dumbways Mobile App</h3>
+                <p class="project-duration"><i class="far fa-calendar-alt"></i> Jul 2021 - Dec 2021</p>
+                <p class="project-description">App that used for dumbways students with schedules and assignments.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">React Js</span>
+                    <span class="tech-badge">Node Js</span>
+                </div>
+                <div class="project-actions">
+                    <button class="action-btn edit-btn" onclick="alert('Edit would work here')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="action-btn delete-btn" onclick="alert('Delete would work here')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function createProject2() {
+    console.log("➕ Creating Project 2...");
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML += `
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" 
+                     alt="E-Commerce Platform">
+            </div>
+            <div class="project-content">
+                <h3 class="project-title">E-Commerce Platform</h3>
+                <p class="project-duration"><i class="far fa-calendar-alt"></i> Mar 2022 - Aug 2022</p>
+                <p class="project-description">Full-featured e-commerce platform with shopping cart.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Next Js</span>
+                    <span class="tech-badge">Node Js</span>
+                </div>
+                <div class="project-actions">
+                    <button class="action-btn edit-btn" onclick="alert('Edit would work here')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="action-btn delete-btn" onclick="alert('Delete would work here')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function createProject3() {
+    console.log("➕ Creating Project 3...");
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML += `
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1592210454359-9043f067919b?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" 
+                     alt="Weather Dashboard">
+            </div>
+            <div class="project-content">
+                <h3 class="project-title">Weather Dashboard</h3>
+                <p class="project-duration"><i class="far fa-calendar-alt"></i> Nov 2022 - Dec 2022</p>
+                <p class="project-description">Real-time weather application with forecasts.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">React Js</span>
+                    <span class="tech-badge">TypeScript</span>
+                </div>
+                <div class="project-actions">
+                    <button class="action-btn edit-btn" onclick="alert('Edit would work here')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="action-btn delete-btn" onclick="alert('Delete would work here')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// ============================================
+// PART 4: DISPLAY DUMMY PROJECTS
+// ============================================
+
+function displayDummyProjects() {
+    console.log("🎨 Showing dummy projects...");
     
-    window.deleteProject = function(id) {
-        if (confirm('Are you sure you want to delete this project?')) {
-            projects = projects.filter(p => p.id !== id);
-            localStorage.setItem('projects', JSON.stringify(projects));
-            renderProjects();
-        }
-    };
+    // Clear grid
+    document.getElementById('projects-grid').innerHTML = '';
     
-    // Initial render
-    renderProjects();
+    // Add dummy projects
+    createProject1();
+    createProject2();
+    createProject3();
     
-    // Set minimum date for end date based on start date
-    const startDateInput = document.getElementById('start-date');
-    const endDateInput = document.getElementById('end-date');
+    console.log("✅ 3 dummy projects added");
+}
+
+// ============================================
+// PART 5: PAGE LOAD
+// ============================================
+
+window.onload = function() {
+    console.log("🚀 Page loaded!");
+    console.log("📋 Features:");
+    console.log("   1. Form captures name, dates, description");
+    console.log("   2. Shows 3 dummy projects");
+    console.log("   3. User projects appear at TOP");
+    console.log("   4. Projects reset on page refresh");
     
-    if (startDateInput && endDateInput) {
-        startDateInput.addEventListener('change', function() {
-            endDateInput.min = this.value;
-            if (endDateInput.value && endDateInput.value < this.value) {
-                endDateInput.value = this.value;
-            }
-        });
-        
-        // Set today as default for both dates
-        const today = new Date().toISOString().split('T')[0];
-        startDateInput.value = today;
-        endDateInput.value = today;
-        endDateInput.min = today;
-    }
-});
+    // Show dummy projects
+    displayDummyProjects();
+    
+    console.log("✅ Ready! Fill form and click Submit.");
+};

@@ -16,10 +16,10 @@
             </div>
             <div class="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="HomePage.html" class="active">Home</a></li>
-                    <li><a href="#projects">My Project</a></li>
+                    <li><a href="#" onclick="navigateTo('home')" id="home-link" class="active">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('projects')" id="projects-link">My Project</a></li>
                 </ul>
-                <a href="Contact_Page.html" class="nav-contact-btn">Contact Me</a>
+                 <button class="nav-contact-btn" onclick="navigateTo('contact')">Contact Me</button>
             </div>
         </div>
     </nav>
@@ -39,7 +39,7 @@
                     </p>
                     
                     <div class="action-buttons">
-                        <a href="Contact_Page.html" class="btn contact-btn">contact</a>
+                        <button class="btn contact-btn" onclick="navigateTo('contact')">contact</button>
                         <a href="#" class="btn download-btn">
                             download CV <i class="fas fa-download"></i>
                         </a>
@@ -58,7 +58,7 @@
             <div class="content-right">
                 <div class="profile-card">
                     <div class="card-image">
-                        <img src="Asset/profil.jpg" alt="Lafuan Ohdir">
+                        <img src="scr/Asset/profil.jpg" alt="Lafuan Ohdir">
                     </div>
                     <div class="card-content">
                         <h2>Lafuan Ohdir</h2>
@@ -72,7 +72,9 @@
         <!-- Footer -->
         <div class="footer">
             <p>&copy; 2025 Portofolio Project. No rights reserved.</p>
-        </div>
+        </div>    
+        <script src="Navscript.js"></script>
+
     </div> <!-- End container -->
 </body>
 </html>

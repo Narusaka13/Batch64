@@ -16,10 +16,10 @@
             </div>
             <div class="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="#" id="home-link">Home</a></li>
-                    <li><a href="#" id="projects-link" class="active">My Project</a></li>
+                    <li><a href="#" onclick="navigateTo('home')" id="home-link">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('projects')" id="projects-link" class="active">My Project</a></li>
                 </ul>
-                <a href="#" id="contact-link" class="nav-contact-btn">Contact Me</a>
+                <button class="nav-contact-btn" onclick="navigateTo('contact')">Contact Me</button>
             </div>
         </div>
     </nav>
@@ -107,7 +107,7 @@
 
                     <!-- Submit Button -->
                     <div class="form-submit">
-                        <button type="submit" class="submit-btn">
+                        <button type="submit" class="submit-btn"onclick="handleFormSubmit()">
                             <i class="fas fa-paper-plane"></i> Submit
                         </button>
                     </div>
